@@ -1,0 +1,718 @@
+{
+  "name": "gitelligent",
+  "displayName": "Gitelligent: Git Blame & Commit",
+  "description": "Commit panel, branches, log and a Git blame column, in the style of the JetBrains IDEs.",
+  "version": "0.1.0",
+  "publisher": "your-publisher-id",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KabamaruS13/gitelligent.git"
+  },
+  "homepage": "https://github.com/KabamaruS13/gitelligent#readme",
+  "bugs": {
+    "url": "https://github.com/KabamaruS13/gitelligent/issues"
+  },
+  "private": true,
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "blame",
+    "annotate",
+    "commit",
+    "jetbrains"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    },
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitelligent",
+          "title": "Gitelligent",
+          "icon": "media/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitelligent": [
+        {
+          "id": "gitelligent.commit",
+          "name": "Commit",
+          "type": "webview",
+          "initialSize": 5
+        },
+        {
+          "id": "gitelligent.branches",
+          "name": "Branches",
+          "initialSize": 2
+        },
+        {
+          "id": "gitelligent.log",
+          "name": "Log",
+          "initialSize": 4
+        },
+        {
+          "id": "gitelligent.stashes",
+          "name": "Stashes",
+          "visibility": "collapsed",
+          "initialSize": 1
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "gitelligent.stashes",
+        "contents": "No stashes."
+      },
+      {
+        "view": "gitelligent.log",
+        "contents": "No commits to show."
+      }
+    ],
+    "commands": [
+      {
+        "command": "gitelligent.refresh",
+        "title": "Refresh",
+        "category": "Gitelligent",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitelligent.fetch",
+        "title": "Fetch",
+        "category": "Gitelligent",
+        "icon": "$(cloud-download)"
+      },
+      {
+        "command": "gitelligent.update",
+        "title": "Update Project",
+        "category": "Gitelligent",
+        "icon": "$(arrow-down)"
+      },
+      {
+        "command": "gitelligent.push",
+        "title": "Push…",
+        "category": "Gitelligent",
+        "icon": "$(arrow-up)"
+      },
+      {
+        "command": "gitelligent.forcePush",
+        "title": "Force Push…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.showOutput",
+        "title": "Show Git Output",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.switchRepository",
+        "title": "Switch Repository…",
+        "category": "Gitelligent",
+        "icon": "$(repo)"
+      },
+      {
+        "command": "gitelligent.branch.new",
+        "title": "New Branch…",
+        "category": "Gitelligent",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitelligent.branch.newFrom",
+        "title": "New Branch from Here…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.branch.checkout",
+        "title": "Checkout",
+        "category": "Gitelligent",
+        "icon": "$(check)"
+      },
+      {
+        "command": "gitelligent.branch.merge",
+        "title": "Merge into Current Branch…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.branch.rebase",
+        "title": "Rebase Current Branch onto This…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.branch.push",
+        "title": "Push…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.branch.rename",
+        "title": "Rename…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.branch.delete",
+        "title": "Delete…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.branch.log",
+        "title": "Show Log",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.search",
+        "title": "Search Commit Messages…",
+        "category": "Gitelligent",
+        "icon": "$(search)"
+      },
+      {
+        "command": "gitelligent.log.clearFilter",
+        "title": "Clear Log Filter",
+        "category": "Gitelligent",
+        "icon": "$(clear-all)"
+      },
+      {
+        "command": "gitelligent.log.more",
+        "title": "Load More",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.diffFile",
+        "title": "Show Diff",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.showCommit",
+        "title": "Show All Changes",
+        "category": "Gitelligent",
+        "icon": "$(diff-multiple)"
+      },
+      {
+        "command": "gitelligent.log.copyHash",
+        "title": "Copy Commit Hash",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.newBranch",
+        "title": "New Branch from Commit…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.cherryPick",
+        "title": "Cherry-Pick",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.revert",
+        "title": "Revert Commit…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.log.reset",
+        "title": "Reset Current Branch to Here…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.fileHistory",
+        "title": "Show File History",
+        "category": "Gitelligent",
+        "icon": "$(history)"
+      },
+      {
+        "command": "gitelligent.stash.push",
+        "title": "Stash Changes…",
+        "category": "Gitelligent",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "gitelligent.stash.show",
+        "title": "Show Changes",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.stash.apply",
+        "title": "Apply",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.stash.pop",
+        "title": "Pop",
+        "category": "Gitelligent",
+        "icon": "$(discard)"
+      },
+      {
+        "command": "gitelligent.stash.drop",
+        "title": "Drop…",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.annotate",
+        "title": "Annotate with Git Blame",
+        "category": "Gitelligent",
+        "icon": "$(person)"
+      },
+      {
+        "command": "gitelligent.closeAnnotations",
+        "title": "Close Annotations",
+        "category": "Gitelligent",
+        "icon": "$(person)"
+      },
+      {
+        "command": "gitelligent.showLineCommit",
+        "title": "Show Commit for Current Line",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.showCommit",
+        "title": "Show Commit",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.copyHash",
+        "title": "Copy Hash",
+        "category": "Gitelligent"
+      },
+      {
+        "command": "gitelligent.annotatePrevious",
+        "title": "Annotate Previous Revision",
+        "category": "Gitelligent"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "gitelligent.branch.newFrom",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.checkout",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.merge",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.rebase",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.push",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.rename",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.delete",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.branch.log",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.more",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.diffFile",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.showCommit",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.copyHash",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.newBranch",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.cherryPick",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.revert",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.log.reset",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.stash.show",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.stash.apply",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.stash.pop",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.stash.drop",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.showCommit",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.copyHash",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.annotatePrevious",
+          "when": "false"
+        },
+        {
+          "command": "gitelligent.annotate",
+          "when": "editorIsOpen && !gitelligent.annotated"
+        },
+        {
+          "command": "gitelligent.closeAnnotations",
+          "when": "gitelligent.annotated"
+        },
+        {
+          "command": "gitelligent.switchRepository",
+          "when": "gitelligent.multipleRepos"
+        },
+        {
+          "command": "gitelligent.fileHistory",
+          "when": "editorIsOpen"
+        },
+        {
+          "command": "gitelligent.showLineCommit",
+          "when": "editorIsOpen"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitelligent.update",
+          "when": "view == gitelligent.commit",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitelligent.push",
+          "when": "view == gitelligent.commit",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitelligent.refresh",
+          "when": "view == gitelligent.commit",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitelligent.switchRepository",
+          "when": "view == gitelligent.commit && gitelligent.multipleRepos",
+          "group": "navigation@0"
+        },
+        {
+          "command": "gitelligent.fetch",
+          "when": "view == gitelligent.commit",
+          "group": "1_remote@1"
+        },
+        {
+          "command": "gitelligent.forcePush",
+          "when": "view == gitelligent.commit",
+          "group": "1_remote@2"
+        },
+        {
+          "command": "gitelligent.stash.push",
+          "when": "view == gitelligent.commit",
+          "group": "2_local@1"
+        },
+        {
+          "command": "gitelligent.showOutput",
+          "when": "view == gitelligent.commit",
+          "group": "3_other@1"
+        },
+        {
+          "command": "gitelligent.branch.new",
+          "when": "view == gitelligent.branches",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitelligent.fetch",
+          "when": "view == gitelligent.branches",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitelligent.log.search",
+          "when": "view == gitelligent.log",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitelligent.log.clearFilter",
+          "when": "view == gitelligent.log && gitelligent.logFiltered",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitelligent.stash.push",
+          "when": "view == gitelligent.stashes",
+          "group": "navigation@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitelligent.branch.checkout",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\.(local|remote)$/",
+          "group": "inline"
+        },
+        {
+          "command": "gitelligent.branch.checkout",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\.(local|remote)$/",
+          "group": "1_use@1"
+        },
+        {
+          "command": "gitelligent.branch.newFrom",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\./",
+          "group": "1_use@2"
+        },
+        {
+          "command": "gitelligent.branch.log",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\./",
+          "group": "1_use@3"
+        },
+        {
+          "command": "gitelligent.branch.merge",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\.(local|remote)$/",
+          "group": "2_combine@1"
+        },
+        {
+          "command": "gitelligent.branch.rebase",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\.(local|remote)$/",
+          "group": "2_combine@2"
+        },
+        {
+          "command": "gitelligent.branch.push",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\.(local|current)$/",
+          "group": "3_edit@1"
+        },
+        {
+          "command": "gitelligent.branch.rename",
+          "when": "view == gitelligent.branches && viewItem =~ /^branch\\.(local|current)$/",
+          "group": "3_edit@2"
+        },
+        {
+          "command": "gitelligent.branch.delete",
+          "when": "view == gitelligent.branches && viewItem == branch.local",
+          "group": "3_edit@3"
+        },
+        {
+          "command": "gitelligent.log.showCommit",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "inline"
+        },
+        {
+          "command": "gitelligent.log.showCommit",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "1_view@1"
+        },
+        {
+          "command": "gitelligent.log.copyHash",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "1_view@2"
+        },
+        {
+          "command": "gitelligent.log.newBranch",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "2_use@1"
+        },
+        {
+          "command": "gitelligent.log.cherryPick",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "2_use@2"
+        },
+        {
+          "command": "gitelligent.log.revert",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "2_use@3"
+        },
+        {
+          "command": "gitelligent.log.reset",
+          "when": "view == gitelligent.log && viewItem == commit",
+          "group": "3_reset@1"
+        },
+        {
+          "command": "gitelligent.stash.pop",
+          "when": "view == gitelligent.stashes && viewItem == stash",
+          "group": "inline"
+        },
+        {
+          "command": "gitelligent.stash.show",
+          "when": "view == gitelligent.stashes && viewItem == stash",
+          "group": "1@1"
+        },
+        {
+          "command": "gitelligent.stash.apply",
+          "when": "view == gitelligent.stashes && viewItem == stash",
+          "group": "2@1"
+        },
+        {
+          "command": "gitelligent.stash.pop",
+          "when": "view == gitelligent.stashes && viewItem == stash",
+          "group": "2@2"
+        },
+        {
+          "command": "gitelligent.stash.drop",
+          "when": "view == gitelligent.stashes && viewItem == stash",
+          "group": "3@1"
+        }
+      ],
+      "editor/lineNumber/context": [
+        {
+          "command": "gitelligent.annotate",
+          "when": "!gitelligent.annotated && resourceScheme =~ /^(file|gitelligent)$/",
+          "group": "1_git@1"
+        },
+        {
+          "command": "gitelligent.closeAnnotations",
+          "when": "gitelligent.annotated",
+          "group": "1_git@1"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "gitelligent.annotate",
+          "when": "!gitelligent.annotated && resourceScheme =~ /^(file|gitelligent)$/",
+          "group": "navigation@90"
+        },
+        {
+          "command": "gitelligent.closeAnnotations",
+          "when": "gitelligent.annotated",
+          "group": "navigation@90"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "gitelligent.annotate",
+          "when": "!gitelligent.annotated && resourceScheme =~ /^(file|gitelligent)$/",
+          "group": "4_git@1"
+        },
+        {
+          "command": "gitelligent.closeAnnotations",
+          "when": "gitelligent.annotated",
+          "group": "4_git@1"
+        },
+        {
+          "command": "gitelligent.fileHistory",
+          "when": "resourceScheme == file",
+          "group": "4_git@2"
+        },
+        {
+          "command": "gitelligent.showLineCommit",
+          "when": "gitelligent.annotated",
+          "group": "4_git@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "gitelligent.fileHistory",
+          "when": "resourceScheme == file && !explorerResourceIsFolder",
+          "group": "4_git@1"
+        }
+      ]
+    },
+    "colors": [
+      {
+        "id": "gitelligent.annotationForeground",
+        "description": "Text of the Git blame column.",
+        "defaults": {
+          "dark": "#a0a7b4",
+          "light": "#5a6270",
+          "highContrast": "#ffffff",
+          "highContrastLight": "#000000"
+        }
+      }
+    ],
+    "configuration": {
+      "title": "Gitelligent",
+      "properties": {
+        "gitelligent.updateMethod": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "merge",
+            "rebase"
+          ],
+          "default": "ask",
+          "description": "How Update Project brings in changes from the upstream branch."
+        },
+        "gitelligent.confirmPush": {
+          "type": "boolean",
+          "default": true,
+          "description": "List the commits and ask before pushing with the Push button."
+        },
+        "gitelligent.annotate.colors": {
+          "type": "string",
+          "enum": [
+            "age",
+            "author",
+            "none"
+          ],
+          "default": "age",
+          "enumDescriptions": [
+            "Newer commits have a stronger background.",
+            "Every author has their own colour.",
+            "No background."
+          ],
+          "description": "Background of the annotation column."
+        },
+        "gitelligent.annotate.authorWidth": {
+          "type": "number",
+          "default": 16,
+          "minimum": 4,
+          "maximum": 40,
+          "description": "Longest author name shown, in characters."
+        },
+        "gitelligent.annotate.ignoreWhitespace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Skip commits that only changed whitespace."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check": "tsc -p .",
+    "test": "npm run check && node esbuild.js --tests && node --test \"out/test/unit/*.js\"",
+    "test:vscode": "npm run build && node esbuild.js --tests && node out/test/integration/run.js",
+    "vscode:prepublish": "npm run check && node esbuild.js --production",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/vscode": "^1.95.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  }
+}
