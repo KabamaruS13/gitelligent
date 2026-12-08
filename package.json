@@ -3,7 +3,7 @@
   "displayName": "Gitelligent: Git Blame & Commit",
   "description": "Commit panel, branches, log and a Git blame column, in the style of the JetBrains IDEs.",
   "version": "0.1.0",
-  "publisher": "your-publisher-id",
+  "publisher": "KabamaruS13",
   "license": "MIT",
   "repository": {
     "type": "git",
